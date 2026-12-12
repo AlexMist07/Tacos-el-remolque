@@ -103,12 +103,12 @@ public static class TouchConfig
         private static readonly Dictionary<string, decimal> MENU = new()
 {
     // ===== NUEVOS PRODUCTOS UNIFICADOS =====
-    ["Tacos"]              = 15m,  // Precio por tipo (se calcula después)
-    ["Gorditas"]           = 20m, // Precio único por pieza
-    ["Empalmes"]           = 35m, // Precio único por pieza
+    ["Tacos"]              = 16m,  // Maíz/Harina por pieza (orden de 5 = $80); Vapor $10
+    ["Gorditas"]           = 22m, // Maíz $22 / Harina $24 por pieza (orden de 5 = $110 / $120)
+    ["Empalmes"]           = 40m, // Precio único por pieza
     
     // ===== PRODUCTOS QUE SE MANTIENEN =====
-    ["Quesadillas Estilo México"]  = 50m,
+    ["Quesadillas Estilo México"]  = 65m,
     ["Café"]                       = 20m,
     ["Frutsi"]                     = 12m,
     ["Bebida 600ml"]               = 30m,
@@ -892,8 +892,8 @@ private void EditarProductoConGuisos(DetalleOrden detalleOriginal, string tipoPr
 
             // Recalcular precio
             decimal precioPorPieza = tipoProducto == "Tacos"
-                ? (masaSeleccionada == "Vapor" ? 10m : 15m)
-                : tipoProducto == "Gorditas" ? 20m : 30m;
+                ? (masaSeleccionada == "Vapor" ? 10m : 16m)
+                : tipoProducto == "Gorditas" ? (masaSeleccionada == "Harina" ? 24m : 22m) : 40m;
 
             decimal nuevoSubtotal = precioPorPieza * sumaTotal;
 
@@ -2063,16 +2063,16 @@ private void BtnAgregarProducto_Click(object? sender, EventArgs e)
         decimal precioPorPieza;
         if (producto == "Tacos")
         {
-            precioPorPieza = masaSeleccionada == "Vapor" ? 10m : 15m;
+            precioPorPieza = masaSeleccionada == "Vapor" ? 10m : 16m;
         }
         
         else if (producto == "Gorditas")
         {
-            precioPorPieza = 20m;
+            precioPorPieza = masaSeleccionada == "Harina" ? 24m : 22m;
         }
         else // Empalmes
         {
-            precioPorPieza = 35m;
+            precioPorPieza = 40m;
         }
 
         // 3. Mostrar diálogo para asignar guisos

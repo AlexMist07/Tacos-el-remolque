@@ -19,7 +19,7 @@ namespace TacosElRemolque.Logic
     {
         // Constantes de la promoción
         private const int TACOS_MINIMOS_PROMO = 5;
-        private const decimal PRECIO_TACO = 15m;
+        private const decimal PRECIO_TACO = 16m;
         private const decimal PRECIO_COCA_355 = 22m;
         private const decimal DESCUENTO_POR_PAQUETE = 7m;  // $7 de descuento por cada 5 tacos + 1 coca
 
@@ -45,7 +45,7 @@ namespace TacosElRemolque.Logic
             {
                 string nombre = detalle.ProductoNombre ?? "";
 
-                // ✅ CONTAR TACOS — la promo es SOLO para Maíz/Harina ($14),
+                // ✅ CONTAR TACOS — la promo es SOLO para Maíz/Harina ($16),
                 //    los tacos de Vapor ($10) quedan excluidos.
                 if (nombre.StartsWith("Tacos") || nombre.Contains("Tacos"))
                 {
